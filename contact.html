@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Andi Wibowo</title>
+    <meta
+      name="description"
+      content="Get in touch with Andi Wibowo for backend engineering, system architecture, cloud DevOps, or technical advisory."
+    />
+    <link rel="shortcut icon" href="mrandiw/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@1&family=League+Gothic&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <div id="site-chrome"></div>
+
+    <main>
+      <section class="contact-hero">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img
+            src="assets/img/andi-editorial.jpg"
+            alt=""
+            onerror="this.src='mrandiw/img/main_pic.jpeg'"
+          />
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-head">
+            <span class="eyebrow">(01) GET IN TOUCH</span>
+            <h1 class="display-h1">LET'S TALK</h1>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="c-name">What's your name</label>
+                <input
+                  id="c-name"
+                  name="name"
+                  type="text"
+                  placeholder="Jane Smith"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field">
+                <label for="c-email">Your e-mail</label>
+                <input
+                  id="c-email"
+                  name="email"
+                  type="email"
+                  placeholder="jane@company.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-message">Tell me about your project</label>
+              <textarea
+                id="c-message"
+                name="message"
+                rows="3"
+                placeholder="A backend architecture, microservices migration, SaaS platform, or advisory..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="contact-actions">
+              <button type="submit" class="pill-btn is-red">Send Message &rarr;</button>
+              <button type="button" class="pill-btn" id="copy-email-btn">Copy Email Address</button>
+            </div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="contact-direct-grid">
+            <div class="contact-direct-item">
+              <span>Direct Email</span>
+              <a href="mailto:info.andiwibowo@gmail.com">info.andiwibowo@gmail.com</a>
+            </div>
+            <div class="contact-direct-item">
+              <span>Phone / WhatsApp</span>
+              <a href="tel:+6289605877681">+62 896 0587 7681</a>
+            </div>
+            <div class="contact-direct-item">
+              <span>Location</span>
+              <p>Bogor, Jawa Barat 16730, ID</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { PROFILE } from "./assets/js/data.js";
+      import { mountChrome } from "./assets/js/chrome.js";
+
+      mountChrome({ activePage: "contact" });
+
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      const copyBtn = document.getElementById("copy-email-btn");
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("c-name").value.trim();
+        const email = document.getElementById("c-email").value.trim();
+        const message = document.getElementById("c-message").value.trim();
+
+        if (!name || !email || !message) {
+          status.textContent = "PLEASE FILL IN YOUR NAME, EMAIL, AND PROJECT DETAILS.";
+          return;
+        }
+
+        const subject = encodeURIComponent(`Project Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        status.textContent = "OPENING YOUR MAIL CLIENT...";
+        window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      });
+
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(PROFILE.email);
+          status.textContent = `COPIED ${PROFILE.email.toUpperCase()} TO CLIPBOARD.`;
+        } catch {
+          status.textContent = `EMAIL: ${PROFILE.email}`;
+        }
+      });
+    </script>
+  </body>
+</html>

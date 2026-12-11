@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selected Work — Andi Wibowo</title>
+    <meta
+      name="description"
+      content="Explore Andi Wibowo's selected backend, cloud, CMS, mobile, and web engineering projects on an interactive draggable canvas."
+    />
+    <link rel="shortcut icon" href="mrandiw/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@1&family=League+Gothic&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="work-canvas-page">
+    <div id="site-chrome"></div>
+
+    <div class="work-canvas-bg" aria-hidden="true">
+      <img
+        src="assets/img/andi-editorial.jpg"
+        alt=""
+        onerror="this.src='mrandiw/img/main_pic.jpeg'"
+      />
+    </div>
+
+    <div class="work-filter-bar" role="tablist" aria-label="Filter projects">
+      <button class="filter-pill is-active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="platform">Platform</button>
+      <button class="filter-pill" data-filter="website">Website</button>
+      <button class="filter-pill" data-filter="cms">CMS</button>
+      <button class="filter-pill" data-filter="mobile">Mobile</button>
+    </div>
+
+    <main
+      class="work-canvas-viewport"
+      id="work-canvas-viewport"
+      aria-label="Project canvas. Drag, scroll, or use arrow keys to explore."
+    >
+      <div class="work-canvas-stage" id="work-canvas-stage"></div>
+    </main>
+
+    <div class="work-canvas-hud">
+      <span>DRAG OR SCROLL TO EXPLORE &middot; CLICK ANY CARD</span>
+      <button id="canvas-reset-btn" type="button">CENTER</button>
+    </div>
+
+    <script type="module">
+      import { PROJECTS } from "./assets/js/data.js";
+      import { mountChrome, createProjectModal } from "./assets/js/chrome.js";
+      import { mountWorkCanvas } from "./assets/js/work-canvas.js";
+
+      mountChrome({
+        activePage: "work",
+        pageTitle: "SELECTED WORK",
+        pageSub: `${PROJECTS.length} PROJECTS — 2014–2026`,
+        showFooter: false,
+      });
+
+      const openProject = createProjectModal();
+      const viewport = document.getElementById("work-canvas-viewport");
+      const stage = document.getElementById("work-canvas-stage");
+      const controller = mountWorkCanvas(viewport, stage, openProject);
+
+      document.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          controller.setFilter(btn.dataset.filter);
+        });
+      });
+
+      document.getElementById("canvas-reset-btn")?.addEventListener("click", () => {
+        controller.resetView();
+      });
+    </script>
+  </body>
+</html>

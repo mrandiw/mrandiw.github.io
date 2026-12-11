@@ -3,13 +3,13 @@
 
 const DEFAULTS = {
   background: "Image",
-  backgroundColor: "#0B1110",
-  backgroundColor2: "#2A0A06",
+  backgroundColor: "#040A18",
+  backgroundColor2: "#00215B",
   backgroundImage: { src: "assets/img/lanyard-bg.jpg" },
   imageOverlay: 0.14,
   showPhoto: true,
-  photo: { src: "assets/img/andi-editorial.jpg" },
-  fallbackPhoto: "mrandiw/img/main_pic.jpeg",
+  photo: { src: "assets/img/andi-lanyard-photo.jpg" },
+  fallbackPhoto: "assets/img/andi-original.jpg",
   photoStyle: "Color",
   name: "Andi",
   role: "Senior Backend Engineer",
@@ -19,12 +19,12 @@ const DEFAULTS = {
   footer: "GITHUB/MRANDIW",
   backText: "Senior Backend Engineer · Go · PHP · Cloud · AI. Drag, spin & explore.",
   textColor: "#FFFFFF",
-  accentColor: "#FF1A1A",
+  accentColor: "#1E56C5",
   tagTextColor: "#FFFFFF",
   nameFont: { fontFamily: "Geist, Inter, system-ui, sans-serif", fontWeight: 500 },
   labelFont: { fontFamily: "'Geist Mono', ui-monospace, monospace", fontWeight: 400 },
-  edgeColor: "#242424",
-  strapColor: "#E01616",
+  edgeColor: "#1A2B4C",
+  strapColor: "#0A327A",
   strapText: "ANDI  WIBOWO",
   strapTextColor: "#FFFFFF",
   clipFinish: "Black",
@@ -241,24 +241,24 @@ function paintBackground(ctx, p, a) {
       ctx.fillRect(0, 0, W, H);
     }
   } else {
-    // Rich procedural fiery light-trail fallback matching the template
+    // Rich procedural royal-blue light-trail fallback matching the Archipelago navy theme
     const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#081211");
-    g.addColorStop(0.42, "#190B06");
-    g.addColorStop(0.72, "#A82A08");
-    g.addColorStop(1, "#0B1110");
+    g.addColorStop(0, "#040A18");
+    g.addColorStop(0.42, "#001742");
+    g.addColorStop(0.72, "#1A4BB8");
+    g.addColorStop(1, "#040A18");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
     const glow1 = ctx.createRadialGradient(W * 0.78, H * 0.62, 30, W * 0.65, H * 0.64, W * 0.78);
-    glow1.addColorStop(0, "rgba(255, 72, 22, 0.72)");
-    glow1.addColorStop(0.45, "rgba(220, 32, 16, 0.34)");
+    glow1.addColorStop(0, "rgba(79, 140, 255, 0.72)");
+    glow1.addColorStop(0.45, "rgba(0, 33, 91, 0.45)");
     glow1.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, W, H);
 
     const glow2 = ctx.createRadialGradient(W * 0.25, H * 0.75, 20, W * 0.3, H * 0.75, W * 0.6);
-    glow2.addColorStop(0, "rgba(255, 118, 36, 0.42)");
+    glow2.addColorStop(0, "rgba(125, 211, 252, 0.38)");
     glow2.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, W, H);

@@ -22,7 +22,8 @@ export const PROFILE = {
   cvPath: "mrandiw/img/cv.pdf",
   handle: "GITHUB/MRANDIW",
   editorialPhoto: "assets/img/andi-editorial.jpg",
-  fallbackPhoto: "mrandiw/img/main_pic.jpeg",
+  lanyardPhoto: "assets/img/andi-lanyard-photo.jpg",
+  fallbackPhoto: "assets/img/andi-original.jpg",
   avatarMark: "assets/img/andi-avatar.jpg",
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/mrandiw/" },
@@ -55,7 +56,7 @@ export const PROJECTS = [
     summary:
       "Architected Archipelago V2 web services, CMS & API for Powered By Archipelago (PBA) hotels, static website generation pipelines, and automated multi-hotel deployments on AWS (EC2, ECS, Lambda, CodeBuild).",
     stack: ["Go", "AWS", "Lambda", "ECS", "Static Gen", "CI/CD"],
-    accent: "#FF1A1A",
+    accent: "#00215B",
     link: "https://archipelagohotels.com",
   },
   {
@@ -71,7 +72,7 @@ export const PROJECTS = [
     summary:
       "Versatile WhatsApp Gateway SaaS enabling businesses to integrate booking apps, POS systems, and notifications via API with mass campaigns, smart chatbots, and automated workflows.",
     stack: ["Go", "REST API", "WebSocket", "Redis", "Docker"],
-    accent: "#FF3B30",
+    accent: "#00215B",
     link: "https://www.linkedin.com/in/mrandiw/",
   },
   {
@@ -87,7 +88,7 @@ export const PROJECTS = [
     summary:
       "Enterprise internal website management and operations CMS built with Laravel and integrated with Golang microservices powering Indonesia's building material supply network.",
     stack: ["Laravel", "Go", "MySQL", "Redis", "Microservices"],
-    accent: "#E52E2E",
+    accent: "#00215B",
     link: "https://dbo.id/id/",
   },
   {
@@ -103,7 +104,7 @@ export const PROJECTS = [
     summary:
       "High-throughput Golang microservices Web API powering field sales ordering, routing, and real-time inventory synchronization for DBO's mobile sales force.",
     stack: ["Golang", "Microservices", "PostgreSQL", "Kafka", "Docker"],
-    accent: "#FF1A1A",
+    accent: "#00215B",
     link: "https://dbo.id/id/",
   },
   {
@@ -119,7 +120,7 @@ export const PROJECTS = [
     summary:
       "Led technical problem-solving, architecture alignment with project managers, and backend API reliability for the DBO retail store partner mobile ecosystem.",
     stack: ["Golang", "Laravel", "RabbitMQ", "MySQL", "AWS"],
-    accent: "#FF453A",
+    accent: "#00215B",
     link: "https://dbo.id/id/",
   },
   {
@@ -135,7 +136,7 @@ export const PROJECTS = [
     summary:
       "Web portal and TINC Hub innovation ecosystem platform for Telkomsel, showcasing startup partnerships, IoT pilots, and corporate digital acceleration programs.",
     stack: ["Laravel", "Vue.js", "MySQL", "REST API"],
-    accent: "#FF1A1A",
+    accent: "#00215B",
     link: "https://tinc.id",
   },
   {
@@ -151,7 +152,7 @@ export const PROJECTS = [
     summary:
       "National civil service information system web interface and backend modules supporting Indonesia's Badan Kepegawaian Negara digital services.",
     stack: ["PHP", "Laravel", "PostgreSQL", "REST API"],
-    accent: "#D92626",
+    accent: "#00215B",
     link: "https://www.bkn.go.id/",
   },
   {
@@ -167,7 +168,7 @@ export const PROJECTS = [
     summary:
       "Interactive hackathon registration, participant workflow, and event showcase portal engineered and deployed with automated CI/CD delivery.",
     stack: ["Laravel", "Vue.js", "JavaScript", "CI/CD"],
-    accent: "#FF2A2A",
+    accent: "#00215B",
   },
   {
     id: "gadis",
@@ -182,7 +183,7 @@ export const PROJECTS = [
     summary:
       "High-traffic editorial publishing platforms and content management architecture for iconic Indonesian lifestyle publications Gadis.co.id and Femina.co.id.",
     stack: ["PHP", "Laravel", "MySQL", "Redis", "SEO"],
-    accent: "#FF1A1A",
+    accent: "#00215B",
     link: "https://www.gadis.co.id/",
   },
   {
@@ -198,7 +199,7 @@ export const PROJECTS = [
     summary:
       "Flagship version 2 travel booking portal and Umroh/Tour product platform built as part of Antavaya's Research & Development engineering team.",
     stack: ["PHP", "CodeIgniter", "JavaScript", "MySQL"],
-    accent: "#E01E1E",
+    accent: "#00215B",
     link: "https://www.antavaya.com/",
   },
   {
@@ -214,7 +215,7 @@ export const PROJECTS = [
     summary:
       "Corporate fleet reservation and transport management web portal enabling seamless vehicle booking and charter scheduling.",
     stack: ["PHP", "CodeIgniter", "Bootstrap", "MySQL"],
-    accent: "#CC1818",
+    accent: "#00215B",
   },
   {
     id: "antavaya-cms",
@@ -229,7 +230,7 @@ export const PROJECTS = [
     summary:
       "Internal ERP management modules and online employee leave management system streamlining HR and multi-branch operations.",
     stack: ["PHP", "Laravel", "MySQL", "REST API"],
-    accent: "#FF1A1A",
+    accent: "#00215B",
   },
   {
     id: "peraturan",
@@ -244,7 +245,7 @@ export const PROJECTS = [
     summary:
       "Official Indonesian national legal regulations repository and searchable public legislative portal.",
     stack: ["PHP", "CodeIgniter", "MySQL", "PHPUnit"],
-    accent: "#E62222",
+    accent: "#00215B",
     link: "https://peraturan.go.id/",
   },
   {
@@ -260,7 +261,7 @@ export const PROJECTS = [
     summary:
       "Sistem Database Pemasyarakatan (SDP) — mission-critical national correctional records management platform built for secure institutional data operations.",
     stack: ["PHP", "CodeIgniter", "MySQL", "Selenium"],
-    accent: "#D41A1A",
+    accent: "#00215B",
   },
 ];
 
